@@ -1,0 +1,127 @@
+<!-- templates/welcome_email.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border: 1px solid #e0e0e0;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .logo {
+            max-width: 150px;
+            margin-bottom: 20px;
+        }
+        .welcome-title {
+            color: #2c3e50;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        .security-note {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .auto-login-btn {
+            display: block;
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 25px 0;
+            font-size: 16px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #777;
+            font-size: 12px;
+        }
+        .highlight {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border: 1px dashed #dee2e6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="cid:logo" alt="G.Auth Logo" class="logo">
+            <h1 class="welcome-title">🎉 Bienvenue {{ username }} !</h1>
+            <p>Votre compte G.Auth a été créé avec succès</p>
+        </div>
+        
+        <div class="security-note">
+            <strong>⚠️ Note de sécurité :</strong>
+            Votre compte est maintenant protégé par notre système d'authentification avancé G.Auth 2.0
+        </div>
+        
+        <p>Bonjour <strong>{{ username }}</strong>,</p>
+        
+        <p>Votre inscription a été complétée avec succès. Vous êtes <strong>automatiquement connecté</strong> à votre nouveau compte.</p>
+        
+        <div class="highlight">
+            <p><strong>🚀 Connexion automatique :</strong></p>
+            <p>Cliquez sur le bouton ci-dessous pour accéder directement à votre tableau de bord :</p>
+            
+            <a href="{{ login_link }}" class="auto-login-btn">
+                🔓 ACCÉDER À MON COMPTE
+            </a>
+            
+            <p><small>Ce lien est valable 15 minutes et sécurisé avec chiffrement de bout en bout</small></p>
+        </div>
+        
+        <p><strong>Fonctionnalités activées :</strong></p>
+        <ul>
+            <li>✅ Authentification à double facteur (2FA)</li>
+            <li>✅ Protection anti-bot avancée</li>
+            <li>✅ Sessions sécurisées avec tokens rotatifs</li>
+            <li>✅ Surveillance de sécurité 24/7</li>
+        </ul>
+        
+        <div class="security-note">
+            <strong>🔐 Conseil de sécurité :</strong>
+            <p>Activez l'authentification à deux facteurs dans vos paramètres de compte pour une sécurité maximale.</p>
+        </div>
+        
+        <p>Si vous rencontrez des problèmes avec le lien automatique, vous pouvez vous connecter manuellement sur :</p>
+        <p><a href="https://app.gauth.com/login">https://app.gauth.com/login</a></p>
+        
+        <p>Cordialement,<br>
+        <strong>L'équipe G.Auth Security</strong></p>
+        
+        <div class="footer">
+            <p>© {{ current_year }} G.Auth Security Systems. Tous droits réservés.</p>
+            <p>Cet email a été envoyé automatiquement. Ne pas répondre.</p>
+            <p>Pour toute assistance : <a href="mailto:{{ support_email }}">{{ support_email }}</a></p>
+        </div>
+    </div>
+</body>
+</html>
